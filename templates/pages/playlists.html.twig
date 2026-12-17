@@ -1,6 +1,6 @@
 {% extends "basefront.html.twig" %}
 {% block body %}
-    <table class="table table-striped">
+    <table class="table table-striped" description="Liste des playlists">
         <thead>
             <tr>
                 <th class="text-left align-top" scope="col">
@@ -15,6 +15,11 @@
                             <button type="submit" class="btn btn-info mb-2 btn-sm">filtrer</button>
                         </div>
                     </form>                    
+                </th>
+                <th class="text-center align-top" scope="col">
+                    Nb de formations<br />
+                    <a href="{{ path('playlists.sort', {champ:'nbformations', ordre:'ASC'}) }}" class="btn btn-info btn-sm active mt-1" role="button" aria-pressed="true"><</a>
+                    <a href="{{ path('playlists.sort', {champ:'nbformations', ordre:'DESC'}) }}" class="btn btn-info btn-sm active mt-1" role="button" aria-pressed="true">></a>
                 </th>
                 <th class="text-left align-top" scope="col">
                     catégories
@@ -38,7 +43,7 @@
             </tr>
         </thead>
         <tbody>
-            <!-- boucle sur les playlists -->
+            
             {% if playlists|length > 0 %}
                 {% for k in 0..playlists|length-1 %}
                     <tr class="align-middle">
@@ -46,7 +51,10 @@
                             <h5 class="text-info">
                                 {{ playlists[k].name }}
                             </h5>
-                        </td>                 
+                        </td>
+                        <td class="text-center">
+                            {{ playlists[k].formations|length }}
+                        </td>
                         <td class="text-left">
                             {% set categories = playlists[k].categoriesplaylist %}
                             {% if categories|length > 0  %}
